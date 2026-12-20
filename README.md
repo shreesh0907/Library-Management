@@ -50,7 +50,7 @@ Configure the database connection using the environment/configuration expected b
 | POST | `/users` | Register a user |
 | GET | `/users/:id` | Get a user |
 | PUT | `/users/:id` | Update a user |
-| DELETE | `/users/:id` | Delete a user, subject to outstanding obligations |
+| DELETE | `/users/:id` | Delete a user record |
 | GET | `/users/subscriptiondetails/:id` | View subscription details |
 
 ### Books
@@ -63,7 +63,7 @@ Configure the database connection using the environment/configuration expected b
 | PUT | `/books/:id` | Update a book |
 | DELETE | `/books/:id` | Delete a book |
 | GET | `/books/issued` | List issued books |
-| GET | `/books/issued/withFine` | List issued books with fine information |
+
 
 Confirm route prefixes and request payloads against the implementation before integrating a client.
 
@@ -74,7 +74,7 @@ Confirm route prefixes and request payloads against the implementation before in
 - Premium: 12 months
 - The original project brief describes a $100 charge for a missed renewal and a $100 charge for a missed subscription date.
 
-These rules should be validated against the implemented business logic before production use.
+The subscription-details handler currently calculates a fine from the stored return date and subscription expiry. The exact policy should be reviewed before production use. The `/books/issued/withFine` route is not currently registered in `index.js`.
 
 ---
 
