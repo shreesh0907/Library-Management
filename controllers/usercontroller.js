@@ -74,7 +74,7 @@ exports.AddNewUser = async (req, res) => {
   if (book) {
     try {
       const reservedBook = await BookModel.findOneAndUpdate(
-        { _id: book._id, issued: false, issuedto: null },
+        { _id: book._id, issued: { $ne: true }, issuedto: null },
         {
           $set: {
             issued: true,
