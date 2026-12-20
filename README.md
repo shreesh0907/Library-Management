@@ -1,45 +1,93 @@
-# librarymanagement
-This is a library management API Backend for the management of users and the books
+# Library Management API
 
-# Routes and the Endpoints
+A Node.js backend project for managing library users, books, issued books and subscription information.
 
-## /users
-GET: Get all the list of users in the system
-POST: Create/Register a new user
+## Project scope
 
-## /users/{id}
-GET: Get a user by their ID
-PUT: Updating a user by their ID
-DELETE: Deletes a user by their ID (Check if the user still has an issued book) && (Is there any fine or penalty to be connected)
+The API is organised around two core resources:
 
-## /users/subscriptiondetails/{id}
-GET: Get a user subscription details by their ID
-    >> Date of Subscription
-    >> Valid till?
-    >> Fine if any?
+- **Users:** registration, lookup, updates, deletion and subscription details.
+- **Books:** catalogue management and issued-book views.
 
-## /books
-GET: Get all the list of books in the system
-POST: Add a new book to the system
+The project also describes subscription tiers and overdue fine rules.
 
-## /books/{id}
-GET: Get a book by its ID
-PUT: Updating a book by its ID
-DELETE: Deletes a book by its ID
+## Tech stack
 
-## /books/issued
-GET: Get all the issued books
+- Node.js
+- Express
+- MongoDB / Mongoose
 
-## /books/issued/withFine
-GET: Get all the issued books with their fine amount
+## Project structure
 
-### Subscription Types:
- >> Basic (3 months)
- >> Standard (6 months)
- >> Premium (12 months)
+```text
+Library-Management/
+├── controllers/
+├── dto/
+├── models/
+├── globaldatabaseconnection.js
+├── index.js
+├── package.json
+└── README.md
+```
 
->> If a user misses the renewal date, user should be collected with $100 
->> If a user misses his subscription date, user is expected to pay $100
->> If a user misses both renewal and subscription, then collected amount should be $200
+## Getting started
+
+```bash
+git clone https://github.com/shreesh0907/Library-Management.git
+cd Library-Management
+npm install
+```
+
+Create a `.env` file in the project root and set your MongoDB connection string:
+
+```env
+MONGO_URI=mongodb://127.0.0.1:27017/librarymanagement
+```
+
+Then start the API:
+
+```bash
+npm run dev
+```
+
+The server listens on port `2108`.
+
+## Documented API resources
+
+### Users
+
+| Method | Route | Purpose |
+| --- | --- | --- |
+| GET | `/users` | List users |
+| POST | `/users` | Register a user |
+| GET | `/users/:id` | Get a user |
+| PUT | `/users/:id` | Update a user |
+| DELETE | `/users/:id` | Delete a user record |
+| GET | `/users/subscriptiondetails/:id` | View subscription details |
+
+### Books
+
+| Method | Route | Purpose |
+| --- | --- | --- |
+| GET | `/books` | List books |
+| POST | `/books` | Add a book |
+| GET | `/books/:id` | Get a book |
+| PUT | `/books/:id` | Update a book |
+| DELETE | `/books/:id` | Delete a book |
+| GET | `/books/issued` | List issued books |
 
 
+Confirm route prefixes and request payloads against the implementation before integrating a client.
+
+## Subscription rules in the project brief
+
+- Basic: 3 months
+- Standard: 6 months
+- Premium: 12 months
+- The original project brief describes a $100 charge for a missed renewal and a $100 charge for a missed subscription date.
+
+The subscription-details handler currently calculates a fine from the stored return date and subscription expiry. The exact policy should be reviewed before production use. The `/books/issued/withFine` route is not currently registered in `index.js`.
+
+---
+
+A backend learning project by Shreesh Pandey.
