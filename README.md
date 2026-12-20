@@ -38,7 +38,19 @@ cd Library-Management
 npm install
 ```
 
-Configure the database connection using the environment/configuration expected by the current connection module, then start the API using the script defined in `package.json`.
+Create a `.env` file in the project root and set your MongoDB connection string:
+
+```env
+MONGO_URI=mongodb://127.0.0.1:27017/librarymanagement
+```
+
+Then start the API:
+
+```bash
+npm run dev
+```
+
+The server listens on port `2108`.
 
 ## Documented API resources
 
