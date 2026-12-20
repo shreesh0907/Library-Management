@@ -18,9 +18,10 @@ const BookSchema = new Schema({
         type: Number,
         required:true
     },
-    issued:{
+    issued: {
         type: Boolean,
-        required:true
+        required: true,
+        default: false
     },
     issuedto:{
         type: Schema.Types.ObjectId,
