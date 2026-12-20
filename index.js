@@ -68,6 +68,31 @@ app.use((req, res) => {
     });
 });
 
+// Centralized API errors: keep internal stack traces out of client responses.
+app.use((error, req, res, next) => {
+    if (res.headersSent) return next(error);
+
+    if (error.code === 11000) {
+        return res.status(409).json({
+            success: false,
+            message: "A record with these details already exists"
+        });
+    }
+
+    if (["ValidationError", "CastError"].includes(error.name) || error.status === 400) {
+        return res.status(400).json({
+            success: false,
+            message: "Invalid request data"
+        });
+    }
+
+    console.error("Unhandled API error:", error);
+    return res.status(500).json({
+        success: false,
+        message: "Internal server error"
+    });
+});
+
 app.listen(port, () => {
     console.log(`Library Management System is running on http://localhost:${port}`);
 });
