@@ -40,7 +40,7 @@ exports.deleteBookById = async (req, res) => {
   // book that was issued after the initial read.
   const deletedBook = await BookModel.findOneAndDelete({
     _id: id,
-    issued: false,
+    issued: { $ne: true },
     issuedto: null,
   });
 
