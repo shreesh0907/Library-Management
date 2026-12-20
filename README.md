@@ -1,6 +1,14 @@
+<div align="center">
+
 # Library Management API
 
-A Node.js backend project for managing library users, books, issued books and subscription information.
+**A backend API for users, books, issued records, and subscriptions.**
+
+<img src="https://img.shields.io/badge/Node.js-111827?style=flat-square&labelColor=1f2937" alt="Node.js"/> <img src="https://img.shields.io/badge/Express-111827?style=flat-square&labelColor=1f2937" alt="Express"/> <img src="https://img.shields.io/badge/MongoDB-111827?style=flat-square&labelColor=1f2937" alt="MongoDB"/> <img src="https://img.shields.io/badge/REST_API-111827?style=flat-square&labelColor=1f2937" alt="REST API"/>
+
+</div>
+
+---
 
 ## Project scope
 
@@ -91,3 +99,4 @@ The subscription-details handler currently calculates a fine from the stored ret
 ---
 
 A backend learning project by Shreesh Pandey.
+
