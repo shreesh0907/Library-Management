@@ -1,10 +1,14 @@
-const mongoose = require('mongoose');
+const mongoose = require("mongoose");
 
-function connectDB() {
-    const DB_URL = process.env.MONGO_URI;
-    mongoose.connect(DB_URL)
-        .then(() => console.log('Connected to MongoDB'))
-        .catch((err) => console.error('Connection error:', err));
+async function connectDB() {
+  const databaseUrl = process.env.MONGO_URI;
+
+  if (!databaseUrl) {
+    throw new Error("MONGO_URI must be configured before starting the API");
+  }
+
+  await mongoose.connect(databaseUrl);
+  console.log("Connected to MongoDB");
 }
-    
+
 module.exports = connectDB;

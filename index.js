@@ -4,8 +4,6 @@ const dotenv = require('dotenv');
 dotenv.config();
 
 const connectDB = require('./globaldatabaseconnection');
-connectDB();
-
 const app = express();
 app.use(express.json());
 
@@ -62,9 +60,44 @@ const {getAllBooks, getSingleBookById,
 
 //HANDLING INVALID ROUTES == 
 app.use((req, res) => {
-    res.status(500).send('Not Built Yet: Server Error');
+    return res.status(404).json({
+        success: false,
+        message: `Route not found: ${req.method} ${req.originalUrl}`
+    });
 });
 
-app.listen(port, () => {
-    console.log(`Library Management System is running on http://localhost:${port}`);
+// Centralized API errors: keep internal stack traces out of client responses.
+app.use((error, req, res, next) => {
+    if (res.headersSent) return next(error);
+
+    if (error.code === 11000) {
+        return res.status(409).json({
+            success: false,
+            message: "A record with these details already exists"
+        });
+    }
+
+    if (["ValidationError", "CastError"].includes(error.name) || error.status === 400) {
+        return res.status(400).json({
+            success: false,
+            message: "Invalid request data"
+        });
+    }
+
+    console.error("Unhandled API error:", error);
+    return res.status(500).json({
+        success: false,
+        message: "Internal server error"
+    });
 });
+
+connectDB()
+    .then(() => {
+        app.listen(port, () => {
+            console.log(`Library Management System is running on http://localhost:${port}`);
+        });
+    })
+    .catch((error) => {
+        console.error("Unable to connect to MongoDB. API startup cancelled:", error);
+        process.exit(1);
+    });
