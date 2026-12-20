@@ -62,7 +62,10 @@ const {getAllBooks, getSingleBookById,
 
 //HANDLING INVALID ROUTES == 
 app.use((req, res) => {
-    res.status(500).send('Not Built Yet: Server Error');
+    return res.status(404).json({
+        success: false,
+        message: `Route not found: ${req.method} ${req.originalUrl}`
+    });
 });
 
 app.listen(port, () => {
