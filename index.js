@@ -4,8 +4,6 @@ const dotenv = require('dotenv');
 dotenv.config();
 
 const connectDB = require('./globaldatabaseconnection');
-connectDB();
-
 const app = express();
 app.use(express.json());
 
@@ -93,6 +91,13 @@ app.use((error, req, res, next) => {
     });
 });
 
-app.listen(port, () => {
-    console.log(`Library Management System is running on http://localhost:${port}`);
-});
+connectDB()
+    .then(() => {
+        app.listen(port, () => {
+            console.log(`Library Management System is running on http://localhost:${port}`);
+        });
+    })
+    .catch((error) => {
+        console.error("Unable to connect to MongoDB. API startup cancelled:", error);
+        process.exit(1);
+    });
