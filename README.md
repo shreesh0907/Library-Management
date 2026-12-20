@@ -35,10 +35,10 @@ Library-Management/
 ```bash
 git clone https://github.com/shreesh0907/Library-Management.git
 cd Library-Management
-npm install
+npm ci
 ```
 
-Create a `.env` file in the project root and set your MongoDB connection string:
+Copy `.env.example` to `.env` in the project root. It contains a local MongoDB URI that you can change for your environment:
 
 ```env
 MONGO_URI=mongodb://127.0.0.1:27017/librarymanagement
